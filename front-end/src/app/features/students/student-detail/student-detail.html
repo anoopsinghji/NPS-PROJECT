@@ -1,0 +1,138 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/20 p-4 md:p-6">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Back Button -->
+    <button
+      routerLink="/students"
+      class="group mb-8 inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition-all duration-300"
+    >
+      <span class="flex items-center px-4 py-2 bg-white rounded-xl shadow border">
+        ← Back to Students
+      </span>
+    </button>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="flex justify-center py-20">
+      <div class="animate-spin w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full"></div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="error && !loading" class="p-4 bg-red-100 text-red-700 rounded-xl mb-6">
+      {{ error }}
+    </div>
+
+    <!-- Student Card -->
+    <div *ngIf="student && !loading" class="bg-white rounded-2xl shadow p-6 mb-8">
+      <h2 class="text-2xl font-bold mb-2">{{ student.name }}</h2>
+      <p class="text-gray-500">Student Code: {{ student.studentCode }}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+        <div>
+          <p class="text-sm text-gray-500">Class</p>
+          <p class="font-medium">{{ student.className }}</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Section</p>
+          <p class="font-medium">{{ student.section || 'N/A' }}</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Parent Name</p>
+          <p class="font-medium">{{ student.parentName }}</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Parent Phone</p>
+          <p class="font-medium">{{ student.parentPhone }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fee Summary -->
+    <div *ngIf="summary && !loading" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-green-50 p-4 rounded-xl">
+        <p class="text-sm text-gray-500">Total Fee</p>
+        <p class="text-2xl font-bold">₹{{ summary.totalFee }}</p>
+      </div>
+      <div class="bg-blue-50 p-4 rounded-xl">
+        <p class="text-sm text-gray-500">Paid</p>
+        <p class="text-2xl font-bold">₹{{ summary.totalPaid }}</p>
+      </div>
+      <div class="bg-red-50 p-4 rounded-xl">
+        <p class="text-sm text-gray-500">Pending</p>
+        <p class="text-2xl font-bold">₹{{ summary.pending }}</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div *ngIf="!loading" class="flex flex-wrap gap-4 mb-8">
+      <button
+        (click)="openPaymentModal()"
+        class="px-6 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700"
+      >
+        Collect Fee
+      </button>
+
+      <button
+        (click)="downloadReport()"
+        class="px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700"
+      >
+        Download Full Report
+      </button>
+    </div>
+
+    <!-- Payments -->
+    <div *ngIf="!loading" class="bg-white rounded-2xl shadow overflow-hidden">
+      <div class="p-6 border-b">
+        <h3 class="text-xl font-semibold">Payment History</h3>
+        <p class="text-sm text-gray-500">
+          Academic Year: {{ academicYear }}
+        </p>
+      </div>
+
+      <div *ngIf="!payments.length" class="p-6 text-center text-gray-500">
+        No payments found.
+      </div>
+
+      <table *ngIf="payments.length" class="w-full text-sm">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="p-3 text-left">Date</th>
+            <th class="p-3 text-left">Amount</th>
+            <th class="p-3 text-left">Mode</th>
+            <th class="p-3 text-left">Receipt</th>
+            <th class="p-3 text-left">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of payments" class="border-t">
+            <td class="p-3">{{ p.paymentDate | date:'mediumDate' }}</td>
+            <td class="p-3">₹{{ p.amountPaid }}</td>
+            <td class="p-3">
+              <span [class]="getPaymentModeClass(p.mode)">
+                {{ p.mode }}
+              </span>
+            </td>
+            <td class="p-3 font-mono">{{ p.receiptNumber }}</td>
+            <td class="p-3">
+              <button
+                class="text-blue-600 hover:underline"
+                (click)="downloadReceipt(p)"
+              >
+                Download
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Payment Modal -->
+    <app-payment-modal
+      *ngIf="showPaymentModal"
+      [studentCode]="student.studentCode"
+      [academicYear]="academicYear"
+      (close)="showPaymentModal = false"
+      (success)="closePaymentModal()"
+    ></app-payment-modal>
+
+  </div>
+</div>

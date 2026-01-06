@@ -1,0 +1,155 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50/50 p-4 md:p-6">
+  
+  <!-- Background Elements -->
+  <div class="fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-200/30 to-purple-200/20 rounded-full blur-3xl animate-pulse-slow"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-emerald-200/20 to-cyan-200/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-indigo-200/10 to-blue-200/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Main Login Card -->
+  <div class="w-full max-w-md animate-fade-in-down">
+    <!-- Card with Glass Effect -->
+    <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl shadow-blue-100/50 border border-white/40 overflow-hidden">
+      
+      <!-- Decorative Header -->
+      <div class="relative bg-gradient-to-r from-blue-600 to-indigo-600 p-8 text-center">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 to-indigo-400"></div>
+        
+        <!-- School Badge/Icon -->
+        <div class="inline-flex items-center justify-center w-20 h-20 mx-auto mb-4 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30">
+          <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+          </svg>
+        </div>
+        
+        <h1 class="text-2xl md:text-3xl font-bold text-white">Principal Login</h1>
+        <p class="text-blue-100/80 text-sm mt-2">Secure access to school management system</p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="p-8">
+        <form (ngSubmit)="submit()" [formGroup]="fg" class="space-y-6">
+          
+          <!-- Username Field -->
+          <div class="group">
+            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+              <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+              </svg>
+              Username
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <input 
+                formControlName="username" 
+                class="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder-gray-400 hover:bg-white hover:border-blue-300 focus:shadow-lg focus:shadow-blue-200"
+                placeholder="Enter your username"
+                autocomplete="username"
+              />
+            </div>
+            <div *ngIf="fg.controls['username'].invalid && fg.controls['username'].touched" 
+                 class="mt-2 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm flex items-center animate-shake">
+              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+              </svg>
+              Username is required
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="group">
+            <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center">
+              <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+              </svg>
+              Password
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <input 
+                formControlName="password" 
+                type="password"
+                class="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 placeholder-gray-400 hover:bg-white hover:border-blue-300 focus:shadow-lg focus:shadow-blue-200"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+            </div>
+            <div *ngIf="fg.controls['password'].invalid && fg.controls['password'].touched" 
+                 class="mt-2 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm flex items-center animate-shake">
+              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+              </svg>
+              Password is required
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="errorMessage" 
+               class="p-4 bg-gradient-to-r from-red-50 to-orange-50/50 border border-red-200 rounded-xl text-red-700 flex items-start animate-fade-in">
+            <svg class="w-5 h-5 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+            </svg>
+            <div>
+              <span class="font-medium">Login Failed</span>
+              <p class="text-sm mt-1">{{ errorMessage }}</p>
+            </div>
+          </div>
+
+          <!-- Login Button -->
+          <button 
+            type="submit" 
+            [disabled]="loading"
+            class="group relative w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300 active:scale-95 focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-opacity-50 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none disabled:hover:shadow-lg"
+          >
+            <span class="relative z-10 flex items-center justify-center">
+              <!-- Loading Spinner -->
+              <svg *ngIf="loading" 
+                   class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" 
+                   xmlns="http://www.w3.org/2000/svg" 
+                   fill="none" 
+                   viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              
+              <!-- Login Icon -->
+              <svg *ngIf="!loading" 
+                   class="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform duration-300" 
+                   fill="none" 
+                   stroke="currentColor" 
+                   viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+              </svg>
+              
+              {{ loading ? 'Authenticating...' : 'Login to Dashboard' }}
+            </span>
+            
+            <!-- Button Hover Effects -->
+            <span class="absolute inset-0 bg-gradient-to-r from-indigo-700 to-blue-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+            <span class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-indigo-400 blur-md opacity-0 group-hover:opacity-30 transition-opacity duration-300"></span>
+          </button>
+        </form>
+
+        <!-- Footer Note -->
+        <div class="mt-8 pt-6 border-t border-gray-200 text-center">
+          <p class="text-sm text-gray-500">
+            <svg class="w-4 h-4 inline-block mr-1 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            Secure & encrypted connection
+          </p>
+          <p class="text-xs text-gray-400 mt-2">For authorized school personnel only</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

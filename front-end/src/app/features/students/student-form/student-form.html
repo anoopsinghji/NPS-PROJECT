@@ -1,0 +1,98 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/30 p-4 md:p-6">
+  <div class="max-w-2xl mx-auto">
+
+    <!-- Header -->
+    <div class="mb-8">
+      <h2 class="text-2xl md:text-3xl font-bold">
+        {{ isEdit ? '✏️ Edit Student' : '👤 Add New Student' }}
+      </h2>
+      <p class="text-gray-500 mt-2 text-sm">
+        Student will be automatically assigned to the active academic year
+      </p>
+    </div>
+
+    <form
+      [formGroup]="fg"
+      (ngSubmit)="submit()"
+      class="space-y-6 bg-white rounded-2xl shadow-xl p-6 md:p-8">
+
+      <!-- Student Code -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Student ID</label>
+        <input
+          formControlName="studentCode"
+          [readonly]="isEdit"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Name -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Student Name</label>
+        <input
+          formControlName="name"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Class -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Class</label>
+        <input
+          formControlName="className"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Section -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Section</label>
+        <input
+          formControlName="section"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Parent Name -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Parent Name</label>
+        <input
+          formControlName="parentName"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Parent Phone -->
+      <div>
+        <label class="block text-sm font-medium mb-2">Parent Phone</label>
+        <input
+          formControlName="parentPhone"
+          class="w-full px-4 py-3 border rounded-xl"
+        />
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error" class="text-red-600 text-sm">
+        {{ error }}
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex gap-4 pt-4">
+        <button
+          type="submit"
+          [disabled]="loading"
+          class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-xl">
+          {{ loading ? 'Saving...' : (isEdit ? 'Update Student' : 'Create Student') }}
+        </button>
+
+        <button
+          type="button"
+          (click)="router.navigate(['/students'])"
+          class="flex-1 border px-6 py-3 rounded-xl">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
